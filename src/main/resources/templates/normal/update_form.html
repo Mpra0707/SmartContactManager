@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="normal/base::layout(~{::section})">
+<head>
+	<meta charset="UTF-8" />
+	<title>Document</title>
+</head>
+<body>
+	<section>
+	
+	
+	
+	 <div class="card">
+		 <div class="card-body">
+		 <h1 class="text-center">Update Your contact</h1>
+		 
+			 <div class="containter-fluid mt-1">
+				 <div class="row">
+					 <div class="col-md-8 offset-md-2">
+					 
+					 <form action="" 
+					 th:object="${contact}"
+					 enctype="multipart/form-data"
+					 method="post"
+					 th:action="@{/user/process-update}"
+					 class="mt-2"
+					 >
+					 <input type="hidden" th:value="${contact.cId}" name="cId">
+			    <!-- first name -->
+			    
+					 <div class="input-group">
+					  <div class="input-group-prepend">
+					 
+					   <div class="input-group-text mr-2" style="height: 40px;	">
+					 
+					      <i class="fa fa-plus"></i>
+					   </div>
+					  </div>
+					    <input type="text" th:value="${contact.name}" id="firstName" name="name" placeholder="Enter name here" class="form-control" />
+					 </div>
+					 
+				<!-- second name -->
+				
+					 <div class="input-group mt-3">
+					  <div class="input-group-prepend">
+					 
+					   <div class="input-group-text mr-2" style="height: 40px;	">
+					 
+					      <i class="fas fa-user-alt"></i>
+					   </div>
+					  </div>
+					    <input type="text" th:value="${contact.secondName}" id="secondName" name="secondName" placeholder="Enter nick name here" class="form-control" />
+					 </div>
+					 
+			    <!-- phone  -->
+				
+					 <div class="input-group mt-3">
+					  <div class="input-group-prepend">
+					 
+					   <div class="input-group-text mr-2" style="height: 40px;	">
+					 
+					      <i class="fa fa-phone"></i>
+					   </div>
+					  </div>
+					    <input type="number" th:value="${contact.phone}" id="phone" name="phone" placeholder="Enter phone number here" class="form-control" />
+					 </div>
+					 
+			  <!-- email  -->
+				
+					 <div class="input-group mt-3">
+					  <div class="input-group-prepend">
+					 
+					   <div class="input-group-text mr-2" style="height: 40px;	">
+					 
+					      @
+					   </div>
+					  </div>
+					    <input type="email" th:value="${contact.email}" id="email" name="email" placeholder="Enter emal here" class="form-control" />
+					 </div>	
+					 	 
+			  <!-- work  -->
+				
+					 <div class="input-group mt-3">
+					  <div class="input-group-prepend">
+					 
+					   <div class="input-group-text mr-2" style="height: 40px;	">
+					 
+					      <i class="fa fa-briefcase"></i>
+					   </div>
+					  </div>
+					    <input type="text" th:value="${contact.work}" id="work" name="work" placeholder="Enter work here" class="form-control" />
+					 </div>
+					 
+			<!-- description -->	
+			
+			          <div class="form-group mt-3">
+			          <textarea class="form-control" th:text="${contact.description}"  placeholder="Enter contact description here" id="mytextarea" name="description" rows="10"></textarea>
+			          
+			          </div>
+			<!-- upload image -->
+			
+			<div class="container text-center">
+			            <img style="width: 200px; height: 200px;" src="" alt="" th:src="@{'/image/'+${contact.image}}"  />
+			          
+			          </div>
+			          <p class="text-secondary">choose your profile picture</p>
+			          <div class="custom-file" >
+			          
+			         
+			          
+			          <input type="file" name="profileImage" />
+			          </div>
+			          	 	
+			        <div class="container text-center">
+			        <button class="btn btn-outline-primary">Update Contact</button>
+			        
+			        </div>  	 	 
+					 </form>
+					 </div>
+				 
+				 </div>
+			 </div>
+		 </div>
+	 
+	 </div>
+	</section>
+</body>
+</html>

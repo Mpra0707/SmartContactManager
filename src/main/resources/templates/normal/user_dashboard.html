@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="normal/base::layout(~{::section})">
+<head>
+	<meta charset="UTF-8" />
+	<title>Document</title>
+</head>
+<body>
+	<section>
+	
+	<div class="container text-center">
+	    <div class="card">
+	     <div class="card-body">
+	     
+	     <img class="my_picture" style="height: 200px; width: 200px;" alt="my_profile" src="" th:src="@{'/image/cont.png'}"/>
+	     <h1 class="mt-5 text-secondary fst-italic font-weight-light">Start Your Contact on cloud...</h1>
+	     
+	     <a class="btn btn-block btn-primary mt-4" th:href="@{/user/add-contact}">add new contact </a>
+	     </div>
+	    
+	    </div>
+	   	   </div>
+	   	   
+	   	   
+	   	   <script>
+	   	   
+	   	   $(document).ready(()=>{
+	   		  $(".item").removeClass("active");
+	   		  $("#home-link").addClass("active");
+	   		   
+	   	   });
+	   	   
+	   	   </script>
+	</section>
+</body>
+</html>
